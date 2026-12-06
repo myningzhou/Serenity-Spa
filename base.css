@@ -1,0 +1,158 @@
+/* Shared by every page: variables, page defaults, logo, menu, buttons, footer */
+ 
+:root {
+  --bg: #faf6f0;
+  --panel: #fff;
+  --ink: #2b3a2f;
+  --muted: #6f766f;
+  --green: #5b6e5c;
+  --line: #d9d9d4;
+  --cw: calc(clamp(1280px, 100vw, 1600px) / 100); /* 1% of screen width, capped so text stops growing on very wide screens */
+}
+ 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+ 
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-y: scroll;
+}
+ 
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: Inter,system-ui,sans-serif;
+  color: var(--ink);
+  padding: 0;
+}
+ 
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+ 
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Playfair Display',serif;
+  font-size: 17px;
+  color: var(--ink);
+  text-decoration: none;
+}
+ 
+.logo svg {
+  width: 20px;
+  height: 20px;
+}
+ 
+.menu {
+  display: flex;
+  gap: 32px;
+  font-size: 14px;
+  color: var(--ink);
+}
+ 
+.menu a {
+  color: inherit;
+  text-decoration: none;
+}
+ 
+.menu a:hover,
+.menu a[aria-current] {
+  text-decoration: underline;
+}
+ 
+.book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font: 500 11px Inter,sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+ 
+.site-footer {
+  padding: 28px 5.5%;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+ 
+@media (max-width:1023px) {
+  .site-footer {
+    padding: 24px 20px;
+  }
+ 
+  .book {
+    font-size: 12.5px;
+    padding: 11px 20px;
+  }
+ 
+  .menu a {
+    padding-top: 8px;
+  }
+}
+ 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+ 
+.menu a {
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;
+  transition: background-size .3s ease;
+}
+ 
+.menu a:hover,
+.menu a[aria-current] {
+  text-decoration: none;
+  background-size: 100% 1px;
+}
+ 
+.book {
+  transition: transform .2s ease,background-color .2s ease,box-shadow .2s ease;
+}
+ 
+.book:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(43,58,47,.18);
+}
+ 
+.book:hover {
+  background-color: #4a5c4b;
+}
+ 
+.book:active {
+  transform: translateY(0) scale(.98);
+  box-shadow: none;
+}
+ 
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none!important;
+    transition: none!important;
+  }
+}

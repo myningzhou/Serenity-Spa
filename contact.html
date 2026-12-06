@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book your visit · Serenity Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c2 2 3 4 3 6s-1 4-3 5c-2-1-3-3-3-5s1-4 3-6z"/><path d="M9 12c-2 0-5 1-6 3 2 2 5 3 9 3M15 12c2 0 5 1 6 3-2 2-5 3-9 3"/></svg>
+    Serenity Spa
+  </a>
+  <nav>
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+  
+</header>
+ 
+<main>
+  <section>
+    <h1>Book your visit</h1>
+    <p class="intro">Tell us what you’d like and we’ll confirm your time within a day.</p>
+    <dl>
+      <div><dt>Address</dt><dd>123 Lotus Lane, Davao City</dd></div>
+      <div><dt>Hours</dt><dd>Daily, 9:00 AM to 8:00 PM</dd></div>
+      <div><dt>Phone</dt><dd>+63 82 000 0000</dd></div>
+      <div><dt>Email</dt><dd>hello@serenityspa.example</dd></div>
+    </dl>
+  </section>
+ 
+  <form class="arch" id="book">
+    <div class="arch-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c2 2 3 4 3 6s-1 4-3 5c-2-1-3-3-3-5s1-4 3-6z"/><path d="M9 12c-2 0-5 1-6 3 2 2 5 3 9 3M15 12c2 0 5 1 6 3-2 2-5 3-9 3"/></svg>
+      <h2>Request a booking</h2>
+    </div>
+    <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+    <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+    <fieldset class="field">
+      <legend>Treatment</legend>
+      <div class="choices">
+        <label><input type="radio" name="treatment" value="Signature Massage" checked><span>Signature massage</span></label>
+        <label><input type="radio" name="treatment" value="Hot Stone"><span>Hot Stone</span></label>
+        <label><input type="radio" name="treatment" value="Aromatherapy"><span>Aromatherapy</span></label>
+        <label><input type="radio" name="treatment" value="Deep Tissue"><span>Deep Tissue</span></label>
+        <label><input type="radio" name="treatment" value="Foot Spa"><span>Foot Spa</span></label>
+        <label><input type="radio" name="treatment" value="Ventosa"><span>Ventosa</span></label>
+        <label><input type="radio" name="treatment" value="Body Scrub"><span>Body Scrub</span></label>
+      </div>
+    </fieldset>
+    <label class="field"><span>Preferred date</span><input type="date" name="date" id="date" required></label>
+    <fieldset class="field">
+      <legend>Available times</legend>
+      <div class="choices" id="slots"><p class="hint">Pick a date to see available times.</p></div>
+    </fieldset>
+    <label class="field"><span>Message</span><textarea name="message" placeholder="Anything we should know"></textarea></label>
+    <button class="pill submit" type="submit">Request booking</button>
+    <p class="note">We reply within a day to confirm your time.</p>
+    <p id="err" role="alert"></p>
+  </form>
+</main>
+ 
+<dialog id="confirm" aria-labelledby="c-title">
+  <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2 id="c-title">Booking received</h2>
+  <p id="c-msg"></p>
+  <dl id="c-list"></dl>
+  <p class="c-foot">We’ll email you within a day to confirm your time.</p>
+  <button class="pill" id="c-close" type="button">Done</button>
+</dialog>
+ 
+<script src="script.js"></script>
+</body>
+</html>

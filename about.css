@@ -1,0 +1,35 @@
+/* About page only: stats list */
+ 
+.stats {
+  border-top: 1px solid var(--line);
+}
+ 
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+ 
+.stats b {
+  font: 400 34px 'Playfair Display',serif;
+  color: var(--green);
+}
+ 
+.stats span {
+  font-size: 13px;
+  color: var(--muted);
+}
+ 
+.stats div {
+  animation: rise .7s cubic-bezier(.2,.7,.2,1) both;
+}
+ 
+.stats div:nth-child(2) {
+  animation-delay: .1s;
+}
+ 
+.stats div:nth-child(3) {
+  animation-delay: .2s;
+}
